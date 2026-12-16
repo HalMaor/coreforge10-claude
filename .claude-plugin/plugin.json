@@ -16,5 +16,8 @@
     "local",
     "ocr",
     "scraping"
-  ]
+  ],
+  "privacyPolicyUrl": "https://coreforge10.com/privacy/",
+  "supportUrl": "https://coreforge10.com/",
+  "documentationUrl": "https://github.com/HalMaor/coreforge10-claude#readme"
 }
