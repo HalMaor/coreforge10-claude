@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "coreforge-cf10": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/server/cf10-mcp-launch.sh",
+      "args": [],
+      "env": {
+        "CF10_AGENT_CLIENT": "claude-code"
+      }
+    }
+  }
+}

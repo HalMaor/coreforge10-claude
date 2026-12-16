@@ -1,0 +1,15 @@
+{
+  "name": "coreforge10",
+  "description": "CoreForge 10 plugins for Claude: connect Claude to the locally installed CoreForge 10 batch engine.",
+  "owner": {
+    "name": "CoreForge 10 LLC",
+    "url": "https://coreforge10.com"
+  },
+  "plugins": [
+    {
+      "name": "coreforge-cf10",
+      "source": "./",
+      "description": "Sends two kinds of batch work to the locally installed CoreForge 10 engine (text from many images, saved web pages to a contacts file) and keeps everything else on Claude's own tools."
+    }
+  ]
+}

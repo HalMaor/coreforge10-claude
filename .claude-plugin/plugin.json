@@ -1,0 +1,21 @@
+{
+  "name": "coreforge-cf10",
+  "displayName": "CoreForge 10",
+  "version": "0.3.0",
+  "description": "Sends two kinds of batch work to the locally installed CoreForge 10 engine (text from many images, saved web pages to a contacts file) and keeps everything else on Claude's own tools. Requires the separately installed CF10 engine 2.2.1 or later.",
+  "author": {
+    "name": "CoreForge 10 LLC",
+    "email": "admin@coreforge10.com",
+    "url": "https://coreforge10.com"
+  },
+  "homepage": "https://coreforge10.com",
+  "keywords": [
+    "batch",
+    "local",
+    "mcp",
+    "code-audit",
+    "scraping",
+    "ocr"
+  ],
+  "license": "MIT"
+}
