@@ -1,0 +1,20 @@
+{
+  "name": "coreforge-cf10",
+  "displayName": "CoreForge 10",
+  "version": "0.3.0",
+  "description": "Teaches Claude when and how to use a locally installed CoreForge 10 engine: text from many images and saved web pages to a contacts file go to the engine, everything else stays with Claude's own tools. Skills only; requires the separately installed CF10 engine 2.2.1 or later.",
+  "author": {
+    "name": "CoreForge 10 LLC",
+    "email": "admin@coreforge10.com",
+    "url": "https://coreforge10.com"
+  },
+  "homepage": "https://coreforge10.com",
+  "repository": "https://github.com/HalMaor/coreforge10-claude",
+  "license": "MIT",
+  "keywords": [
+    "batch",
+    "local",
+    "ocr",
+    "scraping"
+  ]
+}
