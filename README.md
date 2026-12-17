@@ -15,9 +15,9 @@ Four more skills are there for when you want the engine explicitly: `/coreforge-
 
 ## Requirements
 
-The CoreForge 10 engine, version 2.2.1 or later, on the same computer (macOS on Apple Silicon, or Linux x86_64). It is a separate, closed-source product with its own license and a 72-hour trial, available at https://coreforge10.com
+The CoreForge 10 engine, version 2.2.1 or later, running on the same computer (macOS on Apple Silicon, or Linux x86_64). It is a separate, closed-source product from CoreForge 10 LLC with its own license and a 72-hour trial. See Support below.
 
-The engine's own setup connects it to Claude as a local tool named `cf10_multicore_batch`. This plugin works wherever that tool is connected, in Claude Code and in the Claude desktop app. If the tool is not there, Claude says so and does the work itself.
+Claude reaches the engine through a local tool named `cf10_multicore_batch` that the engine provides. This plugin works wherever that tool is present, in Claude Code and in the Claude desktop app. If the tool is not there, Claude says so and does the work itself.
 
 ## What this plugin runs
 
