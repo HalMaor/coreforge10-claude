@@ -1,7 +1,7 @@
 {
   "name": "coreforge-cf10",
   "displayName": "CoreForge 10",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Teaches Claude when and how to use your CoreForge 10 engine through its local tool: text from many images and saved web pages to a contacts file go to the engine, everything else stays with Claude's own tools. Skills only; requires the separate CF10 engine 2.2.1 or later on the same computer.",
   "author": {
     "name": "CoreForge 10 LLC",
