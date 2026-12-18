@@ -1,28 +1,26 @@
 ---
 name: coreforge-cf10
-description: Exact calls for the CoreForge 10 local batch engine (cf10_multicore_batch) for text from many images and saved web pages to contacts. Load before the first CF10 call in a session.
+description: How to read CoreForge 10 replies (cf10_multicore_batch): what each line means, what to trust, and the calls for jobs without a shell. Load when a CF10 reply is unclear or you have no shell.
 ---
 
-# CoreForge 10 for Claude (engine 2.2.1+)
+# CoreForge 10 for Claude (engine 3.1.0+)
 
-Use CF10 for the two jobs below. For code search, counts, audits, loading data files, PDF and Word files and geo math your own tools are cheaper or as fast: use CF10 there only if the user asks for it by name.
+`{"adapter":"describe"}` returns the exact call for every job. Copy it and change only the paths. Put outputs in your working directory.
 
-Every call: copy the whole JSON, output path included. The engine writes the full result to that file and returns only counts; without the path the result is lost. Never pass `return_all_items` or inline `items`. Keep `max_summary_tokens` at 500. Read back from the file only what you need.
+**What each reply line means**
+- `TEXT file=.. files=N est_tok=T parts=P`: the text of all N files in one file, under `===== FILE: name | PAGE: i/n | SOURCE: native|ocr =====` markers. Read that file (or its `_partNN` files when P is above 1). Do not read the originals or the `chunks.jsonl` sink.
+- `OCR ok=N/N`: every image was read. Pass `text_output_path` in the call and work from that text file.
+- `AGG tot= match= sum= avg=` and `GRP name:count(avg=..)`: final figures for your filter. Every group is listed when there are ten or fewer.
+- `ANCHORS top=name:count`: points within the radius of each anchor, largest first. `act=` is the number of points near at least one anchor.
+- Saved pages: the contacts file already has duplicate pages removed, junk addresses (noreply, disposable, example) and fake 555-01xx numbers dropped, and US phones as +1XXXXXXXXXX. Pages left out (`items` minus `rows`) were duplicates or had no valid contact; do not go looking for them. Report its row count.
+- `SINK file= rows=`: what was written. With `emit:"lines"` the file holds the matching source lines unchanged (a CSV keeps its header row).
+- `WARN`, `PARTIAL=true`, `SINK_SKIPPED`: the line names what was left out or not written. Report it; never present a partial result as complete.
+- `{"ok":false,...}`: nothing was written. The message names the fix, for example the correct field name or a clashing output path.
+- `SKIP .. reason=not_enabled_for_claude`: a job the engine leaves to a shell. With no shell, repeat the call with `"force_batch":true`.
 
-**1. Text from 4+ images** (png, jpg, webp, tiff, bmp, gif; Apple Silicon only)
-`{"adapter":"gpu_vision_ocr","pool":"gpu","shared_config":{"output_sink_path":"<out>.jsonl","root_dir":"<folder>","max_summary_tokens":500}}`
-Each line has `image_path` and `ocr_text`. Print only those two fields or Grep the file; do not read it whole. Dense pages are about 85-99% word-accurate, so view an image yourself when exact wording matters.
+**When to look at a source file yourself**
+Only when a WARN names it, a value you need is not in its text, or figures in the text do not reconcile (subtotal plus tax is not the total). Open that one file.
 
-**2. 6+ saved web pages to contacts**
-`{"adapter":"document_chunk_extract","shared_config":{"output_sink_path":"<out>.jsonl","root_dir":"<folder of .html>","max_summary_tokens":500}}`
-Pages in one JSON file (`[{"record":{"doc_id":..,"html":..}}]`) instead of a folder:
-`{"adapter":"document_chunk_extract","shared_config":{"output_sink_path":"<out>.jsonl","input_path":"<pages.json>","max_summary_tokens":500}}`
-One line per page that has a contact: `doc_id`, `title`, `headings`, `emails`, `phones`. Duplicate pages and junk addresses are already removed. Confirm `output_sink.rows_written`. To get a line for every page, with or without a contact, add `"sink_scope":"unique_all"`.
-
-**After every call**
-- `status: "routing_skip_recommended"`: nothing ran (too few items). Do the job yourself.
-- `input_resolution.omitted_by_cap_count` above 0: only the first 5,000 items were processed. Split by subfolder and call again. Never report a partial result as complete.
-- `AdmissionError: items must contain 1..5000 records`: the folder held no files CF10 can read (for example only PDFs). It is not a license problem. Do the job yourself.
-- `ok: false`, or `adapter_status` `FAIL` or `UNSUPPORTED`: say so and do the job with your own tools.
-- `summary_token_budget_unreachable`: the output may already be written. Check it; if it is missing, repeat once with the budget raised by 200.
-- PDF, Word and other binary files are skipped without notice.
+**Jobs for when you have no shell** (add `"force_batch":true`)
+- Rows into SQLite: `{"adapter":"d1_sql_pack","force_batch":true,"output_sink_path":"<out>.db","shared_config":{"input_path":"<rows.csv or .jsonl>","table":"<table>"}}`. Add `"normalize_contacts":true` inside `shared_config` for cleaned phones, emails and addresses.
+- Exact pattern counts over many files (Grep's count mode counts lines, not occurrences): `{"adapter":"codebase_file_scan","force_batch":true,"output_sink_path":"<out>.jsonl","shared_config":{"root_dir":"<folder>","glob":"**/*.py","regex_rules":{"<name>":"<regex>"},"include_ignored_dirs":true}}`. The reply gives totals per rule and the top files.

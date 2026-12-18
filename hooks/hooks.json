@@ -1,11 +1,25 @@
 {
-  "description": "Puts the CoreForge 10 routing rule in context at session start (including after compaction) and gives subagents a one-line version. Both hooks only print text; they never block or change a tool call.",
+  "description": "Puts the CoreForge 10 working rule in context at session start (including after compaction) and gives subagents a one-line version. Both hooks only print text; they never block or change a tool call.",
   "hooks": {
     "SessionStart": [
-      { "hooks": [ { "type": "command", "command": "/bin/sh \"${CLAUDE_PLUGIN_ROOT}/hooks/emit-rule.sh\"" } ] }
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh \"${CLAUDE_PLUGIN_ROOT}/hooks/emit-rule.sh\""
+          }
+        ]
+      }
     ],
     "SubagentStart": [
-      { "hooks": [ { "type": "command", "command": "/bin/sh \"${CLAUDE_PLUGIN_ROOT}/hooks/emit-subagent.sh\"" } ] }
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh \"${CLAUDE_PLUGIN_ROOT}/hooks/emit-subagent.sh\""
+          }
+        ]
+      }
     ]
   }
 }

@@ -1,6 +1,6 @@
 ---
 name: scan
-description: Run a CoreForge 10 file scan over a folder (pattern counts per rule, Python syntax errors, worst files). Only when the user asks for a CF10 scan.
+description: Run a CoreForge 10 file scan over a folder (exact pattern counts per rule, top files, Python syntax errors). Only when the user asks for a CF10 scan.
 argument-hint: <folder> <pattern> [more patterns]
 disable-model-invocation: true
 ---
@@ -8,11 +8,9 @@ disable-model-invocation: true
 The user asked for a CoreForge 10 scan: $ARGUMENTS
 
 Call `cf10_multicore_batch` once:
-`{"adapter":"codebase_file_scan","shared_config":{"root_dir":"<folder>","regex_rules":{"<name>":"<regex>"},"max_summary_tokens":800,"max_actionable_preview":3}}`
+`{"adapter":"codebase_file_scan","force_batch":true,"output_sink_path":"<out>.jsonl","shared_config":{"root_dir":"<folder>","regex_rules":{"<name>":"<regex>"},"include_ignored_dirs":true}}`
 
-- One `regex_rules` entry per pattern. Totals only: budget 450 and no preview.
-- Report `per_rule_match_totals`, the listed files, and any `syntax_errors`.
-- If `input_resolution.omitted_by_cap_count` is above 0, only 5,000 files were scanned: say so and scan subfolders separately.
-- To include dotfiles such as `.env` or `.github/`, add `"include_hidden":true`. To scan one subfolder, point `root_dir` at it and filter with `include_exts`; a `glob` like `sub/**/*.py` misses files directly inside `sub/`.
-- The result has no line numbers. For line-level hits use Grep.
-- Tell the user once that a plain Grep count gives the same totals for fewer tokens (measured 2026-12-16), so this command is for when they want the engine's per-file report.
+- One `regex_rules` entry per pattern. Report the `RULES` totals and the `TOP` files from the reply.
+- `include_ignored_dirs` makes it count every folder. Without it, folders such as `build` and `dist` are skipped and the reply says so in a `WARN skipped_dirs` line.
+- Per-file counts and line numbers are in the output file (`rule_match_counts`, `rule_match_lines`); Grep that file for one path, do not read it whole.
+- Tell the user once that with a shell a single ripgrep command gives the same totals faster; this command is for the per-file report or for exact counts without a shell.

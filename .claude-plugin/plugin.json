@@ -1,8 +1,8 @@
 {
   "name": "coreforge-cf10",
   "displayName": "CoreForge 10",
-  "version": "0.3.0",
-  "description": "Sends two kinds of batch work to the locally installed CoreForge 10 engine (text from many images, saved web pages to a contacts file) and keeps everything else on Claude's own tools. Requires the separately installed CF10 engine 2.2.1 or later.",
+  "version": "0.4.1",
+  "description": "Connects Claude to the locally installed CoreForge 10 engine for the batch jobs it does well (text from many images and scans, PDF, Word and Excel folders to text, saved web pages to contacts, one large log or data file) and keeps everything else on Claude's own tools. Requires the separately installed CF10 engine 3.1.0 or later.",
   "author": {
     "name": "CoreForge 10 LLC",
     "email": "admin@coreforge10.com",
@@ -13,9 +13,13 @@
     "batch",
     "local",
     "mcp",
-    "code-audit",
-    "scraping",
-    "ocr"
+    "ocr",
+    "pdf",
+    "documents",
+    "logs"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "privacyPolicyUrl": "https://coreforge10.com/privacy-notice/",
+  "supportUrl": "https://coreforge10.com/",
+  "documentationUrl": "https://github.com/HalMaor/coreforge10-claude#readme"
 }
