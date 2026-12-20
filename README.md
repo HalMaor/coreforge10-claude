@@ -1,5 +1,7 @@
 # CoreForge 10 for Claude
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-halmaor-coreforge10-claude-f25730cd/badge.svg)](https://www.tensorblock.co/mcp/servers/github-halmaor-coreforge10-claude-f25730cd)
+
 CoreForge 10 (CF10) is a batch engine that runs on your own computer's CPU cores and GPU. This plugin connects Claude to an engine you have installed and tells Claude when using it pays off and when it does not.
 
 This repository is the plugin only: plain-text files under the MIT License. The engine is a separate, proprietary product with its own terms. See [License & Legal](#license--legal).
