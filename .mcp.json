@@ -1,8 +1,10 @@
 {
   "mcpServers": {
     "coreforge-cf10": {
-      "command": "${CLAUDE_PLUGIN_ROOT}/server/cf10-mcp-launch.sh",
-      "args": [],
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/server/cf10-mcp-bridge.js"
+      ],
       "env": {
         "CF10_AGENT_CLIENT": "claude-code"
       }

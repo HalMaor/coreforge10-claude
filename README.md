@@ -1,5 +1,12 @@
 # CoreForge 10 for Claude
 
+## First use
+
+The MCP wrapper connects locally even before the CoreForge engine is installed. Call the status tool for setup instructions, install the signed engine with your approval, then retry in the same MCP session. Starting the MCP server does not download software or accept a license. With CF10 3.1.5 or later, use the local setup wizard or an interactive `cf10 trial` to start the 14-day trial.
+
+The default Claude launcher uses Node.js 18 or later. A bundled Python 3 fallback is available through `server/cf10-mcp-launch.sh` on macOS and Linux, or by pointing the host at `server/cf10_mcp_bridge.py` with `python` on Windows.
+
+
 CoreForge 10 (CF10) is a batch engine that runs on your own computer's CPU cores and GPU. This plugin connects Claude to an engine you have installed and tells Claude when using it pays off and when it does not.
 
 This repository is the plugin only: plain-text files under the MIT License. The engine is a separate, proprietary product with its own terms. See [License & Legal](#license--legal).
@@ -80,6 +87,6 @@ https://coreforge10.com or admin@coreforge10.com
 ## License & Legal
 
 - **Plugin / Extension Wrapper (this repository):** Licensed under the [MIT License](LICENSE). The MIT License applies **solely** to the plain-text plugin manifests, launcher/hook/installer scripts, rules, subagent/command definitions, and skill instructions in this repository (`0` compiled engine binaries or proprietary engine source included).
-- **CoreForge 10 Engine (`cf10` / `cf10-agent` / `cf10-mcp`):** Separately installed proprietary compiled software governed by the **CoreForge 10 Terms of Service & End-User License Agreement (`CF10-TERMS-EULA-1.1`, SHA-256 `914888eed14b8ed9244df403405ba59876ae005d988f3d80304d631107764203`)** at https://coreforge10.com/terms/ (raw Markdown: https://coreforge10.com/cf10-terms-and-eula-v1.md) and Privacy Notice at https://coreforge10.com/privacy-notice/ — **not** licensed under the MIT License. Automated AI agents cannot accept the EULA on a human user's behalf.
+- **CoreForge 10 Engine (`cf10` / `cf10-agent` / `cf10-mcp`):** Separately installed proprietary compiled software governed by the **CoreForge 10 Terms of Service & End-User License Agreement (`CF10-TERMS-EULA-1.2`, SHA-256 `cc9b956334244dffd2a92f3ef6a37eede904847a81f2e3adc483e1c332e210b3`)** at https://coreforge10.com/terms/ (raw Markdown: https://coreforge10.com/cf10-terms-and-eula-v1.md) and Privacy Notice at https://coreforge10.com/privacy-notice/ — **not** licensed under the MIT License. Automated AI agents cannot accept the EULA on a human user's behalf.
 - **Qualified Native Retail Platform Today:** **macOS Apple Silicon (`darwin-arm64`, macOS 14+, Apple M4 verified)**; native Linux and Windows retail packages are held until clean-machine qualification completes (https://coreforge10.com/#compatibility).
 - **Copyright, Corporate Entity & Trademarks:** `© 2026 Accurate Ventures, LLC (CoreForge 10™; commercial distribution transitioning to CoreForge 10 LLC effective January 1, 2027). All Rights Reserved. U.S. Patent Pending.` `CoreForge 10™` and `CodeForge 10™` are trademarks of Accurate Ventures, LLC. No trademark rights are granted by the wrapper license. Key-free account recovery & seat release: https://coreforge10.com/account/ · Support: `admin@coreforge10.com`.
