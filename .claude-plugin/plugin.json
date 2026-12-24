@@ -1,7 +1,7 @@
 {
   "name": "coreforge-cf10",
   "displayName": "CoreForge 10",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "Connects Claude to the locally installed CoreForge 10 engine for the batch jobs it does well (text from many images and scans, PDF, Word and Excel folders to text, saved web pages to contacts, one large log or data file) and keeps everything else on Claude's own tools. Requires the separately installed CF10 engine 3.1.0 or later.",
   "author": {
     "name": "CoreForge 10 LLC",

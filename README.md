@@ -1,4 +1,4 @@
-# CoreForge 10 for Claude (`v0.5.2`)
+# CoreForge 10 for Claude (`v0.5.3`)
 
 ## Get your first result
 
