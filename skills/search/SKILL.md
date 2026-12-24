@@ -1,6 +1,6 @@
 ---
 name: search
-description: Ask the CoreForge 10 keyword index a plain-language question about a folder of code or text. Only when the user asks for a CF10 search.
+description: CoreForge 10 keyword search over a folder. Only when the user asks for a CF10 search.
 argument-hint: <folder> <question>
 disable-model-invocation: true
 ---

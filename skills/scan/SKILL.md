@@ -1,6 +1,6 @@
 ---
 name: scan
-description: Run a CoreForge 10 file scan over a folder (exact pattern counts per rule, top files, Python syntax errors). Only when the user asks for a CF10 scan.
+description: CoreForge 10 exact pattern counts over a folder. Only when the user asks for a CF10 scan.
 argument-hint: <folder> <pattern> [more patterns]
 disable-model-invocation: true
 ---

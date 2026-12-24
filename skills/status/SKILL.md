@@ -1,6 +1,6 @@
 ---
 name: status
-description: Show CoreForge 10 engine status (version, seal, license, hardware). Only when the user asks.
+description: Show CoreForge 10 engine status. Only when the user asks.
 disable-model-invocation: true
 ---
 

@@ -1,6 +1,6 @@
 {
   "name": "coreforge10",
-  "description": "CoreForge 10 plugins for Claude: connect Claude to the locally installed CoreForge 10 batch engine.",
+  "description": "CoreForge 10 plugins for Claude: connect Claude to the locally installed CoreForge 10 engine for heavy local data, code and compute work.",
   "owner": {
     "name": "CoreForge 10 LLC",
     "url": "https://coreforge10.com"
@@ -9,7 +9,7 @@
     {
       "name": "coreforge-cf10",
       "source": "./",
-      "description": "Connects Claude to the locally installed CoreForge 10 engine for the batch jobs it does well (text from many images and scans, PDF, Word and Excel folders to text, saved web pages to contacts, one large log or data file) and keeps everything else on Claude's own tools. Requires the separately installed CF10 engine 3.1.0 or later."
+      "description": "Connects Claude to the locally installed CoreForge 10 engine for heavy local work: big or partitioned logs and data files, spatial and vector joins, repo-wide exact pattern counts, bulk SQLite and D1 loads, and folders of documents. Everything a quick script or Claude's own tools do well stays with them. Requires the separately installed CF10 engine 3.1.0 or later."
     }
   ]
 }

@@ -1,6 +1,6 @@
 ---
 name: load
-description: Load a CSV, JSONL or JSON file into SQLite with CoreForge 10, or clean a property or contact list. Only when the user asks for a CF10 load.
+description: CoreForge 10 load of CSV, JSONL or JSON into SQLite. Only when the user asks for a CF10 load.
 argument-hint: <input file> <output .db> [table]
 disable-model-invocation: true
 ---

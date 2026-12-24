@@ -1,4 +1,4 @@
-# CoreForge 10 for Claude (`v0.5.4`)
+# CoreForge 10 for Claude (`v0.6.0-dev.1`)
 
 ## Get your first result
 
@@ -6,7 +6,7 @@ The free connector needs the CoreForge 10 engine on the computer that runs the j
 
 **Using an assistant?** Once the connector is enabled, ask it this.
 
-> Check `cf10_multicore_status` on this computer. If setup is needed, tell me what is missing and ask before installation. Let me handle the terms and any private key myself. Then check again and ask before running a temporary sample. Show me the measured result.
+> Check `cf10_multicore_status` on this computer. If setup is needed, tell me what is missing and ask before installation. Ask me once before starting the free trial, and let me handle any private key myself. Then check again and ask before running a temporary sample. Show me the measured result.
 
 **Manual setup on Apple Silicon Mac or x86-64 Linux** — If the engine is missing, run this in your own terminal. It downloads and runs the official installer. Stop if it fails.
 
@@ -32,17 +32,19 @@ This repository is the plugin only: plain-text files under the MIT License. The 
 
 ## What it does
 
-Claude sends these kinds of work to the engine:
+Claude sends heavy local work to the engine:
 
-- **Reading text from 4 or more images, screenshots, receipts or scans.** The engine reads them locally and Claude works from the text instead of viewing every image.
-- **Folders of 6 or more PDF, Word or Excel files.** The engine writes all of their text, page by page, into one file that Claude reads.
-- **Saved web pages to a contacts file.** The engine removes duplicate pages and junk addresses and writes emails and phone numbers to a file.
-- **One large log, CSV or JSON-lines file.** The engine filters, counts, groups and writes out the matching lines without Claude loading the file.
-- **Where Claude has no shell:** points near anchors, rows into SQLite, and exact pattern counts over many files.
+- **Large or partitioned logs, CSV and JSON-lines files.** The engine filters, counts, groups and writes out the matching lines without Claude loading the data.
+- **Distance, spatial and vector joins.** Points near anchors and nearest-match work run on the CPU cores and the GPU.
+- **Exact pattern counts and audits across a whole repository.** One call instead of many search-and-read turns.
+- **Bulk loads into SQLite and Cloudflare D1 SQL, and contact-list clean-up.**
+- **Supporting utility: folders of PDF, Word, Excel, saved web pages or images to text.** Claude works from the text instead of opening every file.
 
 Claude is told to work from what the engine returns and not to read the same files a second time, unless the engine's reply flags a problem.
 
-Everything else stays with Claude's own tools: a handful of text or code files, known names, code search, existing scripts. In our tests Claude was already as cheap or as fast at those.
+Everything else stays with Claude's own tools: a handful of text or code files, known names, code search, existing scripts, and any data job a short script finishes in seconds. In our tests Claude was already as cheap or as fast at those.
+
+Two setups, two policies. In Claude Code, which has a shell, the engine is for work too big for a quick script. In Claude Desktop, which has no shell, the engine also does the jobs a script would do (rows into SQLite, exact pattern counts, points near anchors); the plugin's skill carries those calls.
 
 Four commands are available when you want the engine explicitly:
 
@@ -88,7 +90,7 @@ Privacy notice: https://coreforge10.com/privacy-notice/
 - Engine 3.1.0 or later. Reading text from images and scans uses Apple's on-device text recognition, so it needs Apple Silicon.
 - The engine hands over the text of documents. Pulling named fields out of unfamiliar layouts is left to Claude, which reads that text.
 - Text recognition and extraction can misread or leave out records. The engine's replies flag low-confidence and left-out items; check those against the source before relying on them.
-- This plugin makes no promise of savings. Measured figures and their scope: https://coreforge10.com/cf10-claims.json (SHA-256 `87b6ef6a03f51c059490d0322423779a48a5354fc78c876b8479ac598acd18ba` at this release). They were measured with plugin 0.4.0 on engine 3.1.0; this version changes one line of the routing rule, the launcher and this README.
+- This plugin makes no promise of savings. Measured figures and their scope: https://coreforge10.com/cf10-claims.json (SHA-256 `87b6ef6a03f51c059490d0322423779a48a5354fc78c876b8479ac598acd18ba` at this release). They were measured with plugin 0.4.0 on engine 3.1.0 and cover document and scan jobs. This version routes differently; its own figures are published only after the desktop benchmark is run and signed.
 
 ## Support
 
@@ -97,6 +99,6 @@ https://coreforge10.com or admin@coreforge10.com
 ## License & Legal
 
 - **Plugin / Extension Wrapper (this repository):** Licensed under the [MIT License](LICENSE). The MIT License applies **solely** to the plain-text plugin manifests, launcher/hook/installer scripts, rules, subagent/command definitions, and skill instructions in this repository (`0` compiled engine binaries or proprietary engine source included).
-- **CoreForge 10 Engine (`cf10` / `cf10-agent` / `cf10-mcp`):** Separately installed proprietary compiled software governed by the **CoreForge 10 Terms of Service & End-User License Agreement (`CF10-TERMS-EULA-1.2`, SHA-256 `cc9b956334244dffd2a92f3ef6a37eede904847a81f2e3adc483e1c332e210b3`)** at https://coreforge10.com/terms/ (raw Markdown: https://coreforge10.com/cf10-terms-and-eula-v1.md) and Privacy Notice at https://coreforge10.com/privacy-notice/ — **not** licensed under the MIT License. Automated AI agents cannot accept the EULA on a human user's behalf.
+- **CoreForge 10 Engine (`cf10` / `cf10-agent` / `cf10-mcp`):** Separately installed proprietary compiled software governed by the **CoreForge 10 Terms of Service & End-User License Agreement (`CF10-TERMS-EULA-1.3`)** at https://coreforge10.com/terms/ (raw Markdown: https://coreforge10.com/cf10-terms-and-eula-v1.md) and Privacy Notice at https://coreforge10.com/privacy-notice/ — **not** licensed under the MIT License. An AI assistant may start the $0.00 Free Trial only after the user's clear yes in the conversation, or through the browser approval link (Terms 1.3 section 6.3). Paid plans, cards and billing are the user's alone.
 - **Desktop platforms** — macOS on Apple Silicon, Linux x86-64 and Windows x64 through the Microsoft Store. Check [compatibility and requirements](https://coreforge10.com/#compatibility).
 - **Copyright, Corporate Entity & Trademarks:** `© 2026 Accurate Ventures, LLC (CoreForge 10™; commercial distribution transitioning to CoreForge 10 LLC effective January 1, 2027). All Rights Reserved. U.S. Patent Pending.` `CoreForge 10™` and `CodeForge 10™` are trademarks of Accurate Ventures, LLC. No trademark rights are granted by the wrapper license. Key-free account recovery & seat release: https://coreforge10.com/account/ · Support: `admin@coreforge10.com`.
