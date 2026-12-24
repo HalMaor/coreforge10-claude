@@ -6,7 +6,8 @@
         "${CLAUDE_PLUGIN_ROOT}/server/cf10-mcp-bridge.js"
       ],
       "env": {
-        "CF10_AGENT_CLIENT": "claude-code"
+        "CF10_AGENT_CLIENT": "claude-code",
+        "CF10_MCP_INSTRUCTIONS": "short"
       }
     }
   }

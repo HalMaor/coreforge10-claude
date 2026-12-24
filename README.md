@@ -1,4 +1,4 @@
-# CoreForge 10 for Claude (`v0.6.0-dev.1`)
+# CoreForge 10 for Claude (`v0.6.0-dev.3`)
 
 ## Get your first result
 
@@ -32,19 +32,22 @@ This repository is the plugin only: plain-text files under the MIT License. The 
 
 ## What it does
 
-Claude sends heavy local work to the engine:
+The engine does heavy local work on this computer's CPU cores and GPU:
 
-- **Large or partitioned logs, CSV and JSON-lines files.** The engine filters, counts, groups and writes out the matching lines without Claude loading the data.
-- **Distance, spatial and vector joins.** Points near anchors and nearest-match work run on the CPU cores and the GPU.
-- **Exact pattern counts and audits across a whole repository.** One call instead of many search-and-read turns.
+- **Large or partitioned logs, CSV and JSON-lines files:** filter, count, group, and write out the matching lines.
+- **Distance, spatial and vector joins.**
+- **Exact pattern counts and audits across a whole repository.**
 - **Bulk loads into SQLite and Cloudflare D1 SQL, and contact-list clean-up.**
-- **Supporting utility: folders of PDF, Word, Excel, saved web pages or images to text.** Claude works from the text instead of opening every file.
+- **Supporting utility: folders of PDF, Word, Excel, saved web pages or images to text.**
+
+When Claude uses it depends on the setup:
+
+- **Claude Code (has a shell).** For logs, data files, repo scans, SQLite loads and distance joins Claude writes a short script of its own, because in our tests that was cheaper and faster up to hundreds of megabytes. The engine is used for data too big for such a script, and for folders of documents or images.
+- **Claude Desktop (no shell).** Claude cannot run a script, so the engine does all of the jobs above. The plugin's skill carries those calls.
 
 Claude is told to work from what the engine returns and not to read the same files a second time, unless the engine's reply flags a problem.
 
 Everything else stays with Claude's own tools: a handful of text or code files, known names, code search, existing scripts, and any data job a short script finishes in seconds. In our tests Claude was already as cheap or as fast at those.
-
-Two setups, two policies. In Claude Code, which has a shell, the engine is for work too big for a quick script. In Claude Desktop, which has no shell, the engine also does the jobs a script would do (rows into SQLite, exact pattern counts, points near anchors); the plugin's skill carries those calls.
 
 Four commands are available when you want the engine explicitly:
 
@@ -84,6 +87,15 @@ If the engine is missing, the connector can explain setup. A blocked job returns
 - **Claude:** the short replies and output files that Claude reads from the engine are handled by Claude like anything else it reads, under your agreement with Anthropic.
 
 Privacy notice: https://coreforge10.com/privacy-notice/
+
+## Switches
+
+Set these as environment variables for Claude Code. Each has two positions and a default.
+
+| Switch | Positions | What it changes |
+| --- | --- | --- |
+| `CF10_CLAUDE_RULE` | `measured` (default), `blueprint` | `measured`: with a shell, Claude's own script comes first for logs, data, scans, SQLite and joins. `blueprint`: the engine comes first for those jobs. |
+| `CF10_MCP_INSTRUCTIONS` | `short` (default in Claude Code), `engine` | `short`: the engine's long routing text is replaced by one line, because the session rule already covers it. `engine`: the engine's own text is sent as well. |
 
 ## Limits
 

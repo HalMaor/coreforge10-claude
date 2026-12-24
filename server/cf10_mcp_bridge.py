@@ -12,7 +12,7 @@ import sys
 
 HUB = "https://codeforge-cf10-hub.albatross-weather-storm-catalog.workers.dev"
 PROTOCOL = "2024-11-05"
-VERSION = "0.6.0-dev.1"
+VERSION = "0.6.0-dev.3"
 ONBOARDING_VERSION = f"{VERSION}-onboarding"
 MAX_FRAME = 16 * 1024 * 1024
 TOOLS = ("cf10_multicore_status", "cf10_multicore_batch")
@@ -28,6 +28,18 @@ RECOMMENDED_WORKLOADS = [
     "PDF/scanned-PDF/DOCX/XLSX folders: structured_doc_extract",
     "Screenshots & image panels (4+ images): gpu_vision_ocr",
 ]
+# Switch CF10_MCP_INSTRUCTIONS: "short" sends a one-line pointer in place of the engine's routing text, for hosts where a
+# session hook already prints the routing rule (Claude Code). Unset or "engine" keeps the engine's own text.
+SHORT_INSTRUCTIONS = "CoreForge 10 local engine. The session rule says when to use it; adapter \"describe\" gives the exact calls."
+
+
+def host_instructions(handshake):
+    result = handshake.get("result") if isinstance(handshake, dict) else None
+    if os.environ.get("CF10_MCP_INSTRUCTIONS") != "short" or not isinstance(result, dict) or not result.get("instructions"):
+        return handshake
+    return dict(handshake, result=dict(result, instructions=SHORT_INSTRUCTIONS))
+
+
 SKIP_WORKLOADS = "1-5 small files, single rg -n lookups, existing project scripts, audio/video, or interactive UI work"
 
 
@@ -301,7 +313,7 @@ def serve():
                             write_frame(child.stdin, {"method": "notifications/initialized"})
                     if child is not None:
                         dispatched = method != "initialize"
-                        reply = request(child, ident, method, params) if dispatched else handshake
+                        reply = request(child, ident, method, params) if dispatched else host_instructions(handshake)
                         annotate_setup(name, reply)
             except (ValueError, OSError, subprocess.SubprocessError):
                 if child is not None:

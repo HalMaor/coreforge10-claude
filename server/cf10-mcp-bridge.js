@@ -9,7 +9,7 @@ const { spawn, spawnSync } = require('node:child_process');
 
 const HUB = 'https://codeforge-cf10-hub.albatross-weather-storm-catalog.workers.dev';
 const PROTOCOL = '2024-11-05';
-const VERSION = '0.6.0-dev.1';
+const VERSION = '0.6.0-dev.3';
 const ONBOARDING_VERSION = VERSION + '-onboarding';
 const MAX_FRAME = 16 * 1024 * 1024;
 const ONBOARDING_INSTRUCTIONS =
@@ -23,6 +23,14 @@ const RECOMMENDED_WORKLOADS = [
     'PDF/scanned-PDF/DOCX/XLSX folders: structured_doc_extract',
     'Screenshots & image panels (4+ images): gpu_vision_ocr',
 ];
+// Switch CF10_MCP_INSTRUCTIONS: "short" sends a one-line pointer in place of the engine's routing text, for hosts where a
+// session hook already prints the routing rule (Claude Code), so the rule is not paid for twice. Unset or "engine" keeps
+// the engine's own text, which hosts without hooks (Claude Desktop) need.
+const SHORT_INSTRUCTIONS = "CoreForge 10 local engine. The session rule says when to use it; adapter \"describe\" gives the exact calls.";
+function hostInstructions(handshake) {
+    if (process.env.CF10_MCP_INSTRUCTIONS !== 'short' || !handshake || typeof handshake !== 'object' || !handshake.instructions) return handshake;
+    return Object.assign({}, handshake, { instructions: SHORT_INSTRUCTIONS });
+}
 const SKIP_WORKLOADS = '1-5 small files, single rg -n lookups, existing project scripts, audio/video, or interactive UI work';
 const TOOLS = ['cf10_multicore_status', 'cf10_multicore_batch'].map(name => ({
     name,
@@ -368,7 +376,7 @@ function serve() {
         try {
             const connected = await connect();
             if (connected) {
-                if (method === 'initialize') result(id, connected.handshake, framed);
+                if (method === 'initialize') result(id, hostInstructions(connected.handshake), framed);
                 else {
                     dispatched = true;
                     const reply = await request(connected.child, method, params);
