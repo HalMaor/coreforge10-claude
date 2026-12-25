@@ -7,7 +7,8 @@
       ],
       "env": {
         "CF10_AGENT_CLIENT": "claude-code",
-        "CF10_MCP_INSTRUCTIONS": "short"
+        "CF10_MCP_INSTRUCTIONS": "short",
+        "CF10_TOOL_RECIPES": "on"
       }
     }
   }

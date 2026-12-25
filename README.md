@@ -1,4 +1,4 @@
-# CoreForge 10 for Claude (`v0.6.0-dev.3`)
+# CoreForge 10 for Claude (`v0.6.0-dev.4`)
 
 ## Get your first result
 
@@ -95,7 +95,8 @@ Set these as environment variables for Claude Code. Each has two positions and a
 | Switch | Positions | What it changes |
 | --- | --- | --- |
 | `CF10_CLAUDE_RULE` | `measured` (default), `blueprint` | `measured`: with a shell, Claude's own script comes first for logs, data, scans, SQLite and joins. `blueprint`: the engine comes first for those jobs. |
-| `CF10_MCP_INSTRUCTIONS` | `short` (default in Claude Code), `engine` | `short`: the engine's long routing text is replaced by one line, because the session rule already covers it. `engine`: the engine's own text is sent as well. |
+| `CF10_MCP_INSTRUCTIONS` | `short` (default in Claude Code), `noshell`, `engine` | `short`: the engine's long routing text is replaced by one line, because the session rule already covers it. `noshell`: for a host with no shell and no session rule, such as Claude Desktop, the bridge sends this plugin's no-shell rule. `engine`: the engine's own text is sent. |
+| `CF10_TOOL_RECIPES` | `on` (default in Claude Code), `off` | `on`: the exact calls and the meaning of each reply line are added to the tool's description, so Claude gets them when it loads the tool and does not spend a step asking the engine. `off`: the engine's own short description. |
 
 ## Limits
 
