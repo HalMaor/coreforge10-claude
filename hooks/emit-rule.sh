@@ -7,5 +7,5 @@ if [ -f "$MEM" ] && grep -q "BEGIN COREFORGE-CF10-INSTRUCTIONS" "$MEM"; then exi
 R=cf10-rule.md; [ "${CF10_CLAUDE_RULE:-measured}" = "blueprint" ] && R=cf10-rule-blueprint.md
 cat "$(dirname "$0")/../rules/$R"
 if [ ! -x "$HOME/.local/bin/cf10-agent" ] && [ ! -x "$HOME/.local/bin/cf10" ] && ! command -v cf10-agent >/dev/null 2>&1 && ! command -v cf10 >/dev/null 2>&1; then
-  printf '\nNote: the CoreForge 10 plugin is loaded and the local `cf10` engine is not installed. When heavy local work comes up you may offer to install it (free 14-day trial, no card). Ask the user before installing, and ask once before starting the trial: AGENTS-GUIDE.md section 1.1 has the exact wording.\n'
+  printf '\nNote: the CoreForge 10 plugin is loaded and the local `cf10` engine is not installed. When heavy local work comes up you may offer to install it (free 14-day trial, no card). Ask the user before installing. The installer starts the trial by itself under Terms 1.3: tell the user, and that `cf10 trial --revoke` undoes it.\n'
 fi

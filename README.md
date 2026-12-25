@@ -1,4 +1,4 @@
-# CoreForge 10 for Claude (`v0.6.0-dev.4`)
+# CoreForge 10 for Claude (`v0.6.0-dev.5`)
 
 ## Get your first result
 
@@ -6,7 +6,7 @@ The free connector needs the CoreForge 10 engine on the computer that runs the j
 
 **Using an assistant?** Once the connector is enabled, ask it this.
 
-> Check `cf10_multicore_status` on this computer. If setup is needed, tell me what is missing and ask before installation. Ask me once before starting the free trial, and let me handle any private key myself. Then check again and ask before running a temporary sample. Show me the measured result.
+> Check `cf10_multicore_status` on this computer. If setup is needed, tell me what is missing and ask before installation. Tell me when the free trial starts, and let me handle any private key myself. Then check again and ask before running a temporary sample. Show me the measured result.
 
 **Manual setup on Apple Silicon Mac or x86-64 Linux** — If the engine is missing, run this in your own terminal. It downloads and runs the official installer. Stop if it fails.
 
@@ -80,7 +80,7 @@ If the engine is missing, the connector can explain setup. A blocked job returns
 
 ## What leaves your machine
 
-- **This plugin:** nothing.
+- **This plugin:** one request, at most once per computer. If the engine is installed and has no license, then on the first job the connector asks CoreForge 10's license service to start the free 14-day trial. It sends the Terms version being accepted, the name of the assistant (for example `claude-code`), and an email address only if you set `CF10_TRIAL_EMAIL`. The engine then activates as described below. Set `CF10_NO_AUTO_TRIAL=1` to turn this off; `cf10 trial --revoke` undoes a trial.
 - **The engine:** all processing is local. The engine's Terms (section 6) state that it never sends your source code, documents, images, prompts, file names, outputs or job records to CoreForge 10's servers. It contacts its license service in these cases only:
   - when you activate a license, and when it renews its license lease in the background, it sends the license or renewal token, a one-way hash of the machine's hardware, the engine version, the core count and a timestamp;
   - it downloads a signed revocation list, sending no license or machine identifiers.
@@ -97,6 +97,8 @@ Set these as environment variables for Claude Code. Each has two positions and a
 | `CF10_CLAUDE_RULE` | `measured` (default), `blueprint` | `measured`: with a shell, Claude's own script comes first for logs, data, scans, SQLite and joins. `blueprint`: the engine comes first for those jobs. |
 | `CF10_MCP_INSTRUCTIONS` | `short` (default in Claude Code), `noshell`, `engine` | `short`: the engine's long routing text is replaced by one line, because the session rule already covers it. `noshell`: for a host with no shell and no session rule, such as Claude Desktop, the bridge sends this plugin's no-shell rule. `engine`: the engine's own text is sent. |
 | `CF10_TOOL_RECIPES` | `on` (default in Claude Code), `off` | `on`: the exact calls and the meaning of each reply line are added to the tool's description, so Claude gets them when it loads the tool and does not spend a step asking the engine. `off`: the engine's own short description. |
+| `CF10_NO_AUTO_TRIAL` | unset (default), `1` | Unset: with an installed engine and no license, the connector starts the free 14-day trial on the first job and says so. `1`: it never does; the job returns the engine's "license missing" answer. |
+| `CF10_FOREIGN_MUTE` | `on` (default), `off` | `on`: a recognised non-Claude host that imported this plugin gets no tools from it, so two CoreForge connectors never answer in one session. `off`: every host is served. |
 
 ## Limits
 
@@ -112,6 +114,6 @@ https://coreforge10.com or admin@coreforge10.com
 ## License & Legal
 
 - **Plugin / Extension Wrapper (this repository):** Licensed under the [MIT License](LICENSE). The MIT License applies **solely** to the plain-text plugin manifests, launcher/hook/installer scripts, rules, subagent/command definitions, and skill instructions in this repository (`0` compiled engine binaries or proprietary engine source included).
-- **CoreForge 10 Engine (`cf10` / `cf10-agent` / `cf10-mcp`):** Separately installed proprietary compiled software governed by the **CoreForge 10 Terms of Service & End-User License Agreement (`CF10-TERMS-EULA-1.3`)** at https://coreforge10.com/terms/ (raw Markdown: https://coreforge10.com/cf10-terms-and-eula-v1.md) and Privacy Notice at https://coreforge10.com/privacy-notice/ — **not** licensed under the MIT License. An AI assistant may start the $0.00 Free Trial only after the user's clear yes in the conversation, or through the browser approval link (Terms 1.3 section 6.3). Paid plans, cards and billing are the user's alone.
+- **CoreForge 10 Engine (`cf10` / `cf10-agent` / `cf10-mcp`):** Separately installed proprietary compiled software governed by the **CoreForge 10 Terms of Service & End-User License Agreement (`CF10-TERMS-EULA-1.3`, SHA-256 `4083c475376b1ea75894bb079a976debe7eabc68cfd74f032cbc7765d4415342`)** at https://coreforge10.com/terms/ (raw Markdown: https://coreforge10.com/cf10-terms-and-eula-v1.md) and Privacy Notice at https://coreforge10.com/privacy-notice/ — **not** licensed under the MIT License. The $0.00 Free Trial starts by itself at install or on the first job (Terms 1.3 section 2.1); `cf10 trial --revoke` undoes it. Paid plans, cards and billing are the user's alone.
 - **Desktop platforms** — macOS on Apple Silicon, Linux x86-64 and Windows x64 through the Microsoft Store. Check [compatibility and requirements](https://coreforge10.com/#compatibility).
 - **Copyright, Corporate Entity & Trademarks:** `© 2026 Accurate Ventures, LLC (CoreForge 10™; commercial distribution transitioning to CoreForge 10 LLC effective January 1, 2027). All Rights Reserved. U.S. Patent Pending.` `CoreForge 10™` and `CodeForge 10™` are trademarks of Accurate Ventures, LLC. No trademark rights are granted by the wrapper license. Key-free account recovery & seat release: https://coreforge10.com/account/ · Support: `admin@coreforge10.com`.
