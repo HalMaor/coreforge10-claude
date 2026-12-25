@@ -11,7 +11,7 @@ const { spawn, spawnSync } = require('node:child_process');
 
 const HUB = 'https://codeforge-cf10-hub.albatross-weather-storm-catalog.workers.dev';
 const PROTOCOL = '2024-11-05';
-const VERSION = '0.6.0-dev.5';
+const VERSION = '0.6.0';
 const ONBOARDING_VERSION = VERSION + '-onboarding';
 const MAX_FRAME = 16 * 1024 * 1024;
 const ONBOARDING_INSTRUCTIONS =

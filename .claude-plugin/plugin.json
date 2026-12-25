@@ -1,7 +1,7 @@
 {
   "name": "coreforge-cf10",
   "displayName": "CoreForge 10",
-  "version": "0.6.0-dev.5",
+  "version": "0.6.0",
   "description": "Connects Claude to the locally installed CoreForge 10 engine for heavy local work: big or partitioned logs and data files, spatial and vector joins, repo-wide exact pattern counts, bulk SQLite and D1 loads, and folders of documents. Everything a quick script or Claude's own tools do well stays with them. Requires the separately installed CF10 engine 3.1.0 or later.",
   "author": {
     "name": "CoreForge 10 LLC",

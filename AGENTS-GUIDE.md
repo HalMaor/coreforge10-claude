@@ -1,4 +1,4 @@
-# CoreForge 10 — Companion Engine & Agent Workload Guide (`v0.6.0-dev.5`)
+# CoreForge 10 — Companion Engine & Agent Workload Guide (`v0.6.0`)
 
 > **What this repository / plugin is:** This MIT-licensed package is the lightweight, zero-network local **MCP connector and editor bridge** for **CoreForge 10 (`cf10`)**. It contains no proprietary binaries and performs **zero automatic downloads** on startup.
 >
