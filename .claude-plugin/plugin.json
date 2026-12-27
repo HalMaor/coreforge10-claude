@@ -1,8 +1,8 @@
 {
   "name": "coreforge-cf10",
   "displayName": "CoreForge 10",
-  "version": "0.3.3",
-  "description": "Teaches Claude when and how to use your CoreForge 10 engine through its local tool: text from many images and saved web pages to a contacts file go to the engine, everything else stays with Claude's own tools. Skills only; requires the separate CF10 engine 2.2.1 or later on the same computer.",
+  "version": "0.6.0",
+  "description": "Teaches Claude when and how to call a local CoreForge 10 engine (3.2.0 or later) through cf10_multicore_batch: large or partitioned logs and CSV or JSON-lines files, spatial distance joins, exact multi-pattern repository counts, bulk SQLite loads, saved web pages to contacts, and folders of PDF, Word, Excel, or image files. Markdown skills only.",
   "author": {
     "name": "CoreForge 10 LLC",
     "email": "admin@coreforge10.com",
@@ -14,10 +14,14 @@
   "keywords": [
     "batch",
     "local",
-    "ocr",
-    "scraping"
+    "data",
+    "logs",
+    "sqlite",
+    "spatial",
+    "code-audit",
+    "documents"
   ],
-  "privacyPolicyUrl": "https://coreforge10.com/privacy/",
+  "privacyPolicyUrl": "https://coreforge10.com/privacy-notice/",
   "supportUrl": "https://coreforge10.com/",
-  "documentationUrl": "https://github.com/HalMaor/coreforge10-claude#readme"
+  "documentationUrl": "https://coreforge10.com/plugins/"
 }

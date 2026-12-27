@@ -1,44 +1,38 @@
 # CoreForge 10 for Claude
 
-CoreForge 10 is a batch engine that runs on your own computer's processor cores and graphics chip. This plugin teaches Claude when handing work to your CoreForge 10 engine pays off, and the exact tool call to make when it does. The plugin is skills only: plain Markdown instructions and nothing that runs.
+CoreForge 10 is a local batch engine that runs on your computer's processor cores and graphics hardware. This bundle is plain Markdown skills only: it contains nothing executable and teaches Claude when calling a connected CoreForge 10 engine pays off, what JSON parameters to send, and how to read the compact summary lines it returns.
 
 ## What it does
 
-Claude sends two kinds of work to the engine:
+Claude routes heavy local batch work to `cf10_multicore_batch` and reads the compact output files instead of loading raw datasets into chat context:
 
-- **Reading text from 4 or more screenshots, scans or photos.** The engine reads them locally and Claude gets the text, instead of viewing every image.
-- **Turning 6 or more saved web pages into a contacts file.** The engine removes duplicate pages and junk addresses and writes emails, phone numbers, titles and headings to a file.
+- **Large or partitioned logs, CSV, and JSON-lines files:** streaming filtering, exact grouping, and numeric totals in constant memory.
+- **Spatial and coordinate distance joins:** processor and graphics-accelerated radius counts and nearest-anchor matching across large coordinate sets.
+- **Repository-wide exact pattern counts:** multi-rule occurrence totals and syntax checks across a folder.
+- **Bulk SQLite loads and contact-list normalization:** tabular imports and deduplicated phone, email, and address records.
+- **Document, web-page, and image folders:** text extraction across folders of PDF, Word, Excel, saved HTML pages, or four or more screenshots and scans.
 
-Everything else stays with Claude's own tools: code search, counts and audits, loading data files, a handful of files, PDF and Word files. In our tests Claude was already as cheap or as fast at those.
+Small tasks such as reading or editing one to five files and quick single-pattern lookups stay with Claude's built-in tools. When `cf10_multicore_batch` is not connected in a session, Claude notes that once and completes the task with its built-in tools.
 
-Four more skills (scan, search, load and status) are there for when you ask for the engine by name.
+Four additional skills (`scan`, `search`, `load`, and `status`) are included for explicit requests by name.
 
-## What it works with
+## What this bundle runs
 
-The plugin requires the separate CF10 engine 2.2.1 or later on the same computer. The engine is a separate, closed-source product from CoreForge 10 LLC that provides the tool Claude calls. Without it, Claude says the engine is not connected and does the work itself.
+Nothing. Every file in this edition is static Markdown metadata plus one icon. When a matching batch task comes up, Claude calls the local CoreForge 10 tool on paths you asked it to inspect and requests tool approval the standard way.
 
-## What this plugin runs
+## What leaves your computer
 
-Nothing. It is Markdown instructions. When one of the two jobs comes up, Claude calls the engine's tool on folders or files you pointed it at, and asks for permission the way it does for any tool.
-
-## What leaves your machine
-
-- **This plugin:** nothing.
-- **The engine:** all processing is local. According to CoreForge 10's audit of engine 2.2.1, no files, prompts, file names, pages, rows, images, results or usage data are sent anywhere. The engine contacts only its own license service; the privacy policy linked on this listing says what that involves.
+- **This Markdown bundle:** nothing. It opens zero network connections.
+- **The local CoreForge 10 engine:** all batch processing runs locally on your computer. Under the CoreForge 10 Terms of Service and End-User License Agreement (`CF10-TERMS-EULA-1.3`), source code, documents, images, prompts, file names, and batch outputs are never transmitted to CoreForge 10 servers. The engine communicates solely with its license service for lease validation and revocation checks, as detailed in the privacy notice linked on this listing.
 
 ## Limits
 
-- Reading text from images needs Apple Silicon; elsewhere the engine reports that it is unsupported and Claude reads the images itself.
-- PDF and Word files are not read by the engine.
-- One call handles 5,000 files, pages or images; Claude is told to split larger jobs.
-- This plugin makes no promise of savings. Measured figures and their scope are published on the CoreForge 10 website.
+- Works with a connected CoreForge 10 engine `3.2.0` or later (`3.1.0` or later for core adapters). Image text recognition on macOS uses Apple Silicon on-device vision hardware.
+- When `WARN` or `PARTIAL=true` appears in a reply line, Claude checks the named item directly and never reports a partial run as complete.
+- Measured benchmark figures and their test scope are published on the website linked on this listing.
 
-## Support
+## License and legal
 
-https://coreforge10.com or admin@coreforge10.com
-
-## License & Legal
-
-- **Claude Plugin Wrapper (this repository):** Licensed under the [MIT License](LICENSE). The MIT License applies solely to the plain-text plugin manifests, rules, and skill instructions in this repository.
-- **CoreForge 10 Engine:** Separate proprietary compiled software (`© 2026 CoreForge 10 LLC & Accurate Ventures, LLC. All Rights Reserved. U.S. Patent Pending.`), governed by the CoreForge 10 Engine License Agreement at https://coreforge10.com — not licensed under the MIT License.
-- **Trademarks:** `CoreForge 10™` and `CodeForge 10™` are trademarks of Accurate Ventures, LLC. No trademark rights are granted by the wrapper license.
+- **Markdown Skill Bundle:** Licensed under the [MIT License](LICENSE). The MIT License covers solely the plain-text manifest and Markdown skill instructions in this bundle.
+- **CoreForge 10 Engine:** Proprietary compiled software (`Copyright 2026 Accurate Ventures, LLC and CoreForge 10 LLC. All Rights Reserved. U.S. and International Patent Pending.`), governed by the CoreForge 10 Terms of Service and End-User License Agreement (`CF10-TERMS-EULA-1.3`) and the Privacy Notice linked on this listing, and not licensed under the MIT License.
+- **Trademarks:** `CoreForge 10` and `CodeForge 10` are trademarks of Accurate Ventures, LLC. Support and documentation are available through the links on this listing.

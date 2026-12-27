@@ -1,30 +1,30 @@
 ---
 name: coreforge-cf10
-description: Use the CoreForge 10 engine on this computer (tool cf10_multicore_batch) for two jobs only, and load this skill first for the exact call. Job 1, reading text from 4 or more screenshots, scans or photos instead of viewing them. Job 2, turning 6 or more saved web pages into a contacts file of emails and phones. For everything else, including code search, counts, audits, 1-5 files, loading data files, PDF and Word files, use your own tools.
+description: Use a connected CoreForge 10 engine (tool cf10_multicore_batch) for heavy local batch work: multi-hundred-MB or partitioned logs, CSV and JSONL files, spatial distance joins, multi-pattern repository counts, bulk SQLite loads, 6+ saved web pages to contacts, folders of PDF, Word or Excel files, and 4+ images. Load this skill first for exact JSON calls and reply rules. Keep 1-5 small files and single lookups on your own tools.
 ---
 
-# CoreForge 10 (engine 2.2.1+)
+# CoreForge 10 for Claude (engine 3.2.0+)
 
-Use CF10 for the two jobs below. For code search, counts, audits, loading data files, PDF and Word files and geo math your own tools are cheaper or as fast: use CF10 there only if the user asks for it by name.
+If `cf10_multicore_batch` is not available in this session, say once that the CoreForge 10 engine is not connected and complete the task with your own tools.
 
-The engine is a separate product that provides the `cf10_multicore_batch` tool. If that tool is not available in this session, say once that the CoreForge 10 engine is not connected and do the job with your own tools.
+When you can execute local code directly, prefer your own quick code for small or medium logs, scans, SQLite loads, and small coordinate sets, and call `cf10_multicore_batch` for multi-hundred-megabyte or partitioned datasets, folders of PDF, Word, or Excel documents, four or more images, and six or more saved web pages. When you have no local code execution tool, pass `"force_batch":true` to `cf10_multicore_batch` for all workload categories below.
 
-Every call: copy the whole JSON, output path included, and use absolute paths. The engine writes the full result to that file and returns only counts; without the path the result is lost. Never pass `return_all_items` or inline `items`. Keep `max_summary_tokens` at 500. Read back from the file only what you need.
+Call `{"adapter":"describe"}` once if you need the full parameter template for an unfamiliar adapter. Always pass absolute paths and write outputs into your working folder; never pass `return_all_items` or inline `items`.
 
-**1. Text from 4+ images** (png, jpg, webp, tiff, bmp, gif; Apple Silicon only)
-`{"adapter":"gpu_vision_ocr","pool":"gpu","shared_config":{"output_sink_path":"<out>.jsonl","root_dir":"<folder>","max_summary_tokens":500}}`
-Each line has `image_path` and `ocr_text`. Print only those two fields or Grep the file; do not read it whole. Dense pages are about 85-99% word-accurate, so view an image yourself when exact wording matters.
+**Core calls**
+- **Large or partitioned logs, CSV, JSONL:** `{"adapter":"large_file_reduce","force_batch":true,"output_sink_path":"<out>.jsonl","shared_config":{"input_path":"<file_or_dir>","filter_field":"<col>","filter_equals":"<val>","group_by":"<col>","sum_field":"<num_col>","emit":"lines"}}`
+- **Spatial distance joins (150k+ coordinate pairs):** `{"adapter":"gpu_spatial_matrix","force_batch":true,"output_sink_path":"<out>.jsonl","shared_config":{"anchors_path":"<anchors.csv>","points_path":"<points.csv>","radius_miles":5.0}}`
+- **Folders of PDF, Word, or Excel files (2+ files or 8+ pages):** `{"adapter":"structured_doc_extract","output_sink_path":"<out>.jsonl","shared_config":{"root_dir":"<folder>","text_output_path":"<out>.txt"}}`
+- **Text from 4+ images or scans:** `{"adapter":"gpu_vision_ocr","pool":"gpu","output_sink_path":"<out>.jsonl","shared_config":{"root_dir":"<folder>","text_output_path":"<out>.txt"}}`
+- **6+ saved HTML web pages to cleaned contacts:** `{"adapter":"document_chunk_extract","output_sink_path":"<out>.jsonl","shared_config":{"root_dir":"<folder>"}}`
+- **Rows into SQLite:** `{"adapter":"d1_sql_pack","force_batch":true,"output_sink_path":"<out>.db","shared_config":{"input_path":"<rows.csv_or_jsonl>","table":"<table>"}}` (add `"normalize_contacts":true` inside `shared_config` for cleaned phones, emails, and addresses).
+- **Exact multi-pattern repository counts:** `{"adapter":"codebase_file_scan","force_batch":true,"output_sink_path":"<out>.jsonl","shared_config":{"root_dir":"<folder>","glob":"**/*.py","regex_rules":{"<name>":"<regex>"},"include_ignored_dirs":true}}`
 
-**2. 6+ saved web pages to contacts**
-`{"adapter":"document_chunk_extract","shared_config":{"output_sink_path":"<out>.jsonl","root_dir":"<folder of .html>","max_summary_tokens":500}}`
-Pages in one JSON file (`[{"record":{"doc_id":..,"html":..}}]`) instead of a folder:
-`{"adapter":"document_chunk_extract","shared_config":{"output_sink_path":"<out>.jsonl","input_path":"<pages.json>","max_summary_tokens":500}}`
-One line per page that has a contact: `doc_id`, `title`, `headings`, `emails`, `phones`. Duplicate pages and junk addresses are already removed. Confirm `output_sink.rows_written`. To get a line for every page, with or without a contact, add `"sink_scope":"unique_all"`.
-
-**After every call**
-- `status: "routing_skip_recommended"`: nothing ran (too few items). Do the job yourself.
-- `input_resolution.omitted_by_cap_count` above 0: only the first 5,000 items were processed. Split by subfolder and call again. Never report a partial result as complete.
-- `AdmissionError: items must contain 1..5000 records`: the folder held no files CF10 can read (for example only PDFs). It is not a license problem. Do the job yourself.
-- `ok: false`, or `adapter_status` `FAIL` or `UNSUPPORTED`: say so and do the job with your own tools.
-- `summary_token_budget_unreachable`: the output may already be written. Check it; if it is missing, repeat once with the budget raised by 200.
-- PDF, Word and other binary files are skipped without notice.
+**How to read reply lines**
+- `AGG tot= match= sum= avg=` and `GRP name:count(avg=..)`: verified totals and group breakdowns for your filter.
+- `ANCHORS top=name:count` and `act=`: points within radius of each anchor (largest first) and total points matching at least one anchor.
+- `SINK file= rows=`: exact row count written to disk (`d1_sql_pack` merges rows sharing a duplicate `id`, so compare input rows against `rows=` if duplicate keys matter).
+- `TEXT file=.. files=N est_tok=T parts=P`: combined extracted text under `===== FILE: name | PAGE: i/n | SOURCE: native|ocr =====` markers. Read that text file (or its `_partNN` files when `P` exceeds 1); do not re-read the original documents.
+- `OCR ok=N/N`: read the generated `text_output_path` file rather than viewing each image.
+- `WARN`, `PARTIAL=true`, `SINK_SKIPPED`: report what was omitted and inspect only the named source file when needed; never present a partial run as complete.
+- `SKIP .. reason=not_enabled_for_claude`: repeat once with `"force_batch":true` when you have no local code tool, or handle directly.
