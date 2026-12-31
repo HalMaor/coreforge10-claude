@@ -1,0 +1,27 @@
+{
+  "name": "codeforge10",
+  "displayName": "CodeForge 10",
+  "version": "0.1.1",
+  "description": "Teaches Claude when and how to use a connected CodeForge 10 studio (1.1.0 or later) through its codeforge tools: create a project, plan with one to four AI model families, advance a build one checked step at a time, settle a stuck review, and stamp a release. Markdown skills only.",
+  "author": {
+    "name": "CoreForge 10 LLC",
+    "email": "admin@coreforge10.com",
+    "url": "https://codeforge10.com"
+  },
+  "homepage": "https://codeforge10.com",
+  "repository": "https://github.com/HalMaor/coreforge10-claude",
+  "license": "MIT",
+  "keywords": [
+    "codeforge",
+    "local",
+    "build",
+    "projects",
+    "multi-model",
+    "consensus",
+    "release"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://coreforge10.com/privacy-notice/",
+  "supportUrl": "https://codeforge10.com/",
+  "documentationUrl": "https://codeforge10.com/"
+}
