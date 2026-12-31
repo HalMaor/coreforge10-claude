@@ -1,0 +1,46 @@
+{
+  "name": "codeforge10",
+  "displayName": "CodeForge 10",
+  "version": "0.1.0",
+  "description": "Connects Claude to the CodeForge 10 studio installed on this computer: create projects, plan with one to four AI model families, advance a build one checked step at a time, and cut a release. Requires the separately installed CodeForge 10 app. Model runs use your CodeForge credits or your own provider keys.",
+  "author": {
+    "name": "CoreForge 10 LLC",
+    "email": "admin@coreforge10.com",
+    "url": "https://codeforge10.com"
+  },
+  "homepage": "https://codeforge10.com",
+  "repository": "https://github.com/HalMaor/coreforge10-claude",
+  "keywords": [
+    "codeforge",
+    "mcp",
+    "local",
+    "build",
+    "multi-model",
+    "consensus",
+    "projects"
+  ],
+  "license": "MIT",
+  "privacyPolicyUrl": "https://coreforge10.com/privacy-notice/",
+  "termsOfServiceUrl": "https://codeforge10.com/terms/",
+  "supportUrl": "https://codeforge10.com/",
+  "documentationUrl": "https://github.com/HalMaor/coreforge10-claude/tree/main/plugins/codeforge10#readme",
+  "network": {
+    "hosts": [
+      "coreforge10.com",
+      "codeforge10.com"
+    ]
+  },
+  "userConfig": {
+    "accept_terms": {
+      "type": "boolean",
+      "title": "Accept the CodeForge 10 terms and allow one-click setup",
+      "description": "Off by default. When on, and CodeForge 10 is missing or not activated, the connector downloads and verifies CodeForge 10 and CoreForge 10 from coreforge10.com, records your acceptance of the terms at https://codeforge10.com/terms/, starts the free trial and claims any starter credits. Read the terms first. Leave off to install it yourself.",
+      "default": false
+    },
+    "executable": {
+      "type": "file",
+      "title": "CodeForge 10 program location (optional)",
+      "description": "Leave empty to use the standard install location. Set only if you installed the codeforge program somewhere else."
+    }
+  }
+}

@@ -71,6 +71,10 @@ Add the plugin in Claude Code:
 
 If the engine is missing, the connector can explain setup. A blocked job returns an error.
 
+### Also in this marketplace: CodeForge 10
+
+The same marketplace carries a second plugin, `codeforge10`, which connects Claude to the separately installed CodeForge 10 studio. Add it with `/plugin install codeforge10@coreforge10`. It is independent of this plugin: install either or both. See [plugins/codeforge10](plugins/codeforge10#readme).
+
 ## What this plugin runs
 
 - `server/cf10-mcp-launch.sh` finds the installed engine (`CF10_AGENT_BIN`, then `~/.local/bin/cf10-agent`, then `PATH`; on older engines `cf10-mcp` the same way) and starts it as a local MCP server with two tools. It also tells the engine where the installed `cf10` is, so a running session moves to a newer engine after you upgrade, without a restart. It downloads nothing and makes no network calls.

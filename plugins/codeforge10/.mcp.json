@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "codeforge10": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/server/launch.mjs"
+      ],
+      "env": {
+        "CODEFORGE_ACCEPT_TERMS": "${user_config.accept_terms}",
+        "CODEFORGE_EXECUTABLE": "${user_config.executable}"
+      }
+    }
+  }
+}

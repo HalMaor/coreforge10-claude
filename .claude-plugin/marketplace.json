@@ -1,6 +1,6 @@
 {
   "name": "coreforge10",
-  "description": "CoreForge 10 plugins for Claude: connect Claude to the locally installed CoreForge 10 engine for heavy local data, code and compute work.",
+  "description": "CoreForge 10 and CodeForge 10 plugins for Claude: connect Claude to the CoreForge 10 engine and the CodeForge 10 studio installed on your computer.",
   "owner": {
     "name": "CoreForge 10 LLC",
     "url": "https://coreforge10.com"
@@ -10,6 +10,11 @@
       "name": "coreforge-cf10",
       "source": "./",
       "description": "Connects Claude to the locally installed CoreForge 10 engine for heavy local work: big or partitioned logs and data files, spatial and vector joins, repo-wide exact pattern counts, bulk SQLite and D1 loads, and folders of documents. Everything a quick script or Claude's own tools do well stays with them. Requires the separately installed CF10 engine 3.1.0 or later."
+    },
+    {
+      "name": "codeforge10",
+      "source": "./plugins/codeforge10",
+      "description": "Connects Claude to the CodeForge 10 studio installed on this computer: create projects, plan with one to four AI model families, advance a build one checked step at a time, and cut a release. Requires the separately installed CodeForge 10 app. Model runs use your CodeForge credits or your own provider keys."
     }
   ]
 }
