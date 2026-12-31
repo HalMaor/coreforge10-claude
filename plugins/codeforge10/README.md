@@ -1,4 +1,4 @@
-# CodeForge 10 for Claude (`v0.1.0`)
+# CodeForge 10 for Claude (`v0.1.1`)
 
 This plugin connects Claude Code to the CodeForge 10 studio installed on your computer. CodeForge 10 is a
 separate app that plans and builds software projects step by step, with one to four AI model families
@@ -46,8 +46,10 @@ Three commands are there when you want them:
 
 ## What costs money
 
-Planning, building, adjudicating and image tools run AI models. They draw on your CodeForge credits or on
-provider keys you connected inside the app. The plugin's instructions tell Claude to say which tool it is
+Four of the ten tools can run AI models: `codeforge_plan_consensus`, `codeforge_adjudicate`,
+`codeforge_generate_visual_asset`, and `codeforge_chop_step` when it decomposes, writes or reviews. They draw
+on your CodeForge credits or on provider keys you connected inside the app. The other tools, and the other
+`codeforge_chop_step` actions, run on your computer and call no AI model. The plugin's instructions tell Claude to say which tool it is
 about to run and to ask you before the first paid step in a session. Credits, keys and prices are managed
 in the CodeForge 10 app and on <https://codeforge10.com>, not in this plugin.
 
@@ -55,7 +57,8 @@ in the CodeForge 10 app and on <https://codeforge10.com>, not in this plugin.
 
 Open `/plugin`, pick `codeforge10` on the Installed tab, and choose Configure.
 
-- **Accept the CodeForge 10 terms and allow one-click setup.** Off by default. When on, and the app is
+- **Accept the CodeForge 10 terms and allow one-click setup.** Off by default. The connector's own messages call
+  this 'Accept Terms & 1-Click Auto-Setup'. When on, and the app is
   missing or not activated, the connector downloads and verifies CodeForge 10 and CoreForge 10 from
   coreforge10.com, records your acceptance of the [terms](https://codeforge10.com/terms/), starts the free
   trial and claims any starter credits. Read the terms before you turn it on. With it off, nothing is

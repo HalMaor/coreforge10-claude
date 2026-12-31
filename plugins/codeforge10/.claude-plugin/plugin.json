@@ -1,7 +1,7 @@
 {
   "name": "codeforge10",
   "displayName": "CodeForge 10",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Connects Claude to the CodeForge 10 studio installed on this computer: create projects, plan with one to four AI model families, advance a build one checked step at a time, and cut a release. Requires the separately installed CodeForge 10 app. Model runs use your CodeForge credits or your own provider keys.",
   "author": {
     "name": "CoreForge 10 LLC",
@@ -34,7 +34,7 @@
     "accept_terms": {
       "type": "boolean",
       "title": "Accept the CodeForge 10 terms and allow one-click setup",
-      "description": "Off by default. When on, and CodeForge 10 is missing or not activated, the connector downloads and verifies CodeForge 10 and CoreForge 10 from coreforge10.com, records your acceptance of the terms at https://codeforge10.com/terms/, starts the free trial and claims any starter credits. Read the terms first. Leave off to install it yourself.",
+      "description": "Off by default. When on, and CodeForge 10 is missing or not activated, the connector downloads and verifies CodeForge 10 and CoreForge 10 from coreforge10.com, records your acceptance of the terms at https://codeforge10.com/terms/, starts the free trial and claims any starter credits. Read the terms first. Leave off to install it yourself. The connector's own messages call this setting 'Accept Terms & 1-Click Auto-Setup'.",
       "default": false
     },
     "executable": {

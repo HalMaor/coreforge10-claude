@@ -12,7 +12,8 @@ CodeForge 10 is a separate app on this computer. This plugin gives you its tools
 
 Ask before spending or committing:
 
-- `codeforge_plan_consensus`, `codeforge_chop_step`, `codeforge_adjudicate` and `codeforge_generate_visual_asset` can run paid AI models. They draw on the user's CodeForge credits or their own provider keys. Say which one you are about to run and why, and wait for a yes the first time in a session.
+- `codeforge_plan_consensus`, `codeforge_adjudicate` and `codeforge_generate_visual_asset` run paid AI models. So does `codeforge_chop_step` when its action is `decompose`, `write` or `review`. They draw on the user's CodeForge credits or their own provider keys. Say which one you are about to run and why, and wait for a yes the first time in a session.
+- The other `codeforge_chop_step` actions (`resume`, `approve`, `stage`, `test`, `start_block`, `memory_note`) and the status, manifest, list and create tools run on this computer and call no AI model. They need no cost question.
 - `codeforge_pair_cf10` can start a free trial of the CoreForge 10 engine. Ask first.
 - `codeforge_cut_release` stamps a release. Run it only when the user asks for a release.
 
