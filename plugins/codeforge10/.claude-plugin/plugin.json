@@ -1,8 +1,8 @@
 {
   "name": "codeforge10",
   "displayName": "CodeForge 10",
-  "version": "0.1.1",
-  "description": "Teaches Claude when and how to use a connected CodeForge 10 studio (1.1.0 or later) through its codeforge tools: create a project, plan with one to four AI model families, advance a build one checked step at a time, settle a stuck review, and stamp a release. Markdown skills only.",
+  "version": "0.1.2",
+  "description": "Markdown skill for a user-connected local CodeForge 10 desktop studio (1.1.0 or later), covering a fixed set of ten structured project tools (codeforge_status, codeforge_agent_manifest, codeforge_pair_cf10, codeforge_list_projects, codeforge_create_project, codeforge_plan_consensus, codeforge_chop_step, codeforge_adjudicate, codeforge_generate_visual_asset, codeforge_cut_release) confined to the user's chosen local project folder.",
   "author": {
     "name": "CoreForge 10 LLC",
     "email": "admin@coreforge10.com",
