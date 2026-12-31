@@ -1,50 +1,57 @@
-# CodeForge 10 for Claude (`v0.1.2`)
+# CodeForge 10 for Claude (`v0.1.3`)
 
-CodeForge 10 is a local desktop software studio application that plans, tests, and advances software projects step by step inside a project folder on your computer. This bundle is plain Markdown skills only: it contains zero executable code, zero server configurations, and zero default host addresses. It teaches Claude how to call the fixed set of ten structured tools exposed when you connect your own local CodeForge 10 desktop application to Claude, what those ten tools can and cannot do, and when to ask for your confirmation first.
+CodeForge 10 is a desktop studio application on your computer that plans and builds software projects step by step, with one to four AI model families checking each other's work. This bundle is plain Markdown skills only: it contains no executable code, no server configuration, and no host address. It teaches Claude how to call the fixed set of ten tools that your own CodeForge 10 studio provides once you connect it to Claude, which of those tools send text to AI models or cost money, and when to ask you first.
 
 ## Fixed tool list (ten tools and no others)
 
-This skill uses **only** the ten fixed, structured tools listed below. It never fetches a dynamic tool list at startup, never calls unlisted tools, and never passes free-form commands or arbitrary code strings for execution:
+The skill uses only the ten tools below. The studio rejects any other tool name. The inputs are the studio's own, as shipped in version `1.1.0`.
 
-| Tool name | Structured inputs | Bounded job |
+| Tool | Inputs | What it does |
 | --- | --- | --- |
-| `codeforge_status` | None | Read-only check returning the local studio version, companion CoreForge 10 batch-engine pairing state, credit balance, and enabled AI model family names. |
-| `codeforge_agent_manifest` | None | Read-only static parameter reference for the fixed ten `codeforge_*` tools above (returns no dynamic tools and executes nothing). |
-| `codeforge_pair_cf10` | `activate_trial` (boolean, optional) | Checks local pairing with the companion CoreForge 10 desktop batch engine on the same machine, or starts its 14-day local trial when confirmed by you. |
-| `codeforge_list_projects` | None | Read-only list of existing CodeForge 10 project IDs, names, paths, and current step states registered in your local studio. |
-| `codeforge_create_project` | `name`, `root_dir`, `template` (optional) | Initializes a new local CodeForge 10 project workspace inside the `root_dir` folder you specify and confirm. |
-| `codeforge_plan_consensus` | `project_id`, `goal`, `seat_count` (`1`–`4`) | Produces a structured, step-by-step software implementation plan for `project_id` reviewed by one to four AI model seats configured inside your local studio. |
-| `codeforge_chop_step` | `project_id`, `action` (`decompose`, `write`, `review`, `test`, `stage`, `approve`, `resume`, `start_block`, `memory_note`), `step_id` | Advances `project_id` by one bounded workflow transition inside that project folder (drafting a scoped code diff, running the project's test suite, staging, or recording step approval) and returns the structured diff and test result. |
-| `codeforge_adjudicate` | `project_id`, `step_id` | Requests a structured tie-breaking review on a stuck diff or failing test for `step_id` inside `project_id`. |
-| `codeforge_generate_visual_asset` | `project_id`, `asset_kind`, `brief` | Generates a static project icon or UI illustration file saved strictly inside `project_id`'s local assets folder. |
-| `codeforge_cut_release` | `project_id`, `version_tag` | Packages and stamps a local release snapshot and checksum receipt for `project_id` when you explicitly ask for a release. |
+| `codeforge_status` | none | Reads the studio version, whether the CoreForge 10 engine is paired, the credit balance, and which AI providers are connected. Changes nothing. |
+| `codeforge_agent_manifest` | none | Returns the studio's machine-readable description of its own build and release steps. Changes nothing. |
+| `codeforge_pair_cf10` | `mode`: `status`, `verify_or_trial`, or `install_and_trial` | `status` only reports. `verify_or_trial` starts the CoreForge 10 engine's free trial if the engine is installed. `install_and_trial` also downloads and installs that engine first. |
+| `codeforge_list_projects` | none | Lists your CodeForge projects and their current state. Changes nothing. |
+| `codeforge_create_project` | `project_name`, `brief` (both required); optional `blueprint`, `build_targets`, `coding`, `reviewer`, `budget_usd` | Creates a new project in the studio with your written brief, the two AI models that will write and review, and a spending limit for that project. |
+| `codeforge_plan_consensus` | `prompt` (required); optional `planning_mode`: `brainstorm` or `blueprint`; optional `use_web_search` | Sends the prompt to the AI providers connected in your studio (up to four) and returns each one's plan as text. Changes no project files. |
+| `codeforge_chop_step` | `id`, `action` (both required); optional `block_id`, `title`, `body`, `override`. `action` is one of `resume`, `decompose`, `write`, `review`, `approve`, `stage`, `test`, `start_block`, `memory_note` | Moves one project forward by one step: split the plan into blocks, have the writer model write code for a block, have the reviewer model review it, approve it, stage it, run the project's tests, or save a note. |
+| `codeforge_adjudicate` | `id` (required); optional `model` | Asks one AI model to rule on a review that will not settle or a test that keeps failing in that project. |
+| `codeforge_generate_visual_asset` | `prompt` (required); optional `asset_name`, `asset_format`: `layered_svg` or `transparent_png`, `project_id` | Has an AI image model make an icon or image from the prompt and, if a project is named, adds it to that project. |
+| `codeforge_cut_release` | `id` (required); optional `release_version`, `release_notes` | Stamps a versioned release of that project with a change log. |
 
 ## What it can and cannot do
 
-- **Can do (bounded to your chosen project folder):** inspect studio readiness, list or create a local project folder you confirm, draft a structured implementation plan for that project, apply and test one step diff at a time inside that project folder, generate a project icon/image file inside that project folder, and stamp a project release archive.
-- **Cannot do:**
-  - **No free-form command or arbitrary code execution tool:** none of the ten tools accepts arbitrary shell commands, terminal scripts, or raw code strings from Claude to execute on your operating system.
-  - **No unbounded autonomous agent pass-through:** no tool forwards open-ended natural-language requests to an unconstrained cloud agent. Every tool performs only its single fixed project lifecycle operation listed in the table above.
-  - **No access outside the selected project workspace:** tools cannot read or modify files outside the registered `project_id` folder, cannot access your browser, email, contacts, or unrelated applications, and cannot act on external user accounts.
-  - **No default remote server address:** this listing defines zero network endpoints or default server hosts. Connection to the local CodeForge 10 desktop studio over local `stdio` is configured entirely by the user outside this Markdown skill bundle; if the user has not connected it, Claude states once that CodeForge 10 is not connected and uses its standard built-in tools.
+**Inputs.** No tool takes a shell command, a file path, or code to run as an input. Inputs are project ids, fixed choices, names, a dollar limit, and written text.
+
+**Written text goes to AI models.** Four kinds of input are free text that you or Claude write: the project `brief` and `blueprint`, the planning `prompt`, the image `prompt`, and notes (`title`, `body`, `override`, `release_notes`). The planning and image prompts are sent to the AI providers connected in your studio. The brief and blueprint become the project's instructions, which the write and review steps send to those providers together with the project material each step needs. These are requests to AI models to plan or write software for your project. The studio cuts the brief at 4,000 characters, the blueprint at 15,000, the planning prompt at 4,000 and a note body at 3,000.
+
+**Code is written and tested on your computer.** The `write` step has an AI model write code into the project, and the `test` step runs that project's tests on your computer. That is the purpose of the product. The skill tells Claude to take one step per call and to show you the result before the next.
+
+**Installing software.** `codeforge_pair_cf10` with `install_and_trial` downloads and installs the separate CoreForge 10 engine and starts its free trial under that product's terms. The skill tells Claude to use `status` unless you ask for the other modes in your own words.
+
+**Spending.** `codeforge_create_project` sets a spending limit for the project. If no `budget_usd` is given the studio uses 5 US dollars, and it keeps any value between 0.10 and 25. The paid tools are listed under "What costs money".
+
+**What this bundle does not cover.** The skill passes no account details and names no server. Anything else the studio does on its own, for example syncing a project that you linked to a code-hosting account inside the studio, is controlled by the studio's settings and not by this bundle.
+
+**Not connected.** If you have not connected CodeForge 10 to Claude, Claude says so once and uses its built-in tools.
 
 ## What this bundle runs
 
-Nothing. Every file in this edition is static Markdown metadata plus one PNG icon. Skills only; requires the separately installed CodeForge 10 desktop studio `1.1.0` or later, available at <https://codeforge10.com>. Claude invokes the ten tools above only with standard Claude tool-call approval.
+Nothing. Every file in this edition is static Markdown metadata plus one PNG icon. Skills only; requires the separately installed CodeForge 10 desktop studio `1.1.0` or later, available at <https://codeforge10.com>. Claude calls the ten tools above with the standard Claude tool approval.
 
 ## What costs money
 
-Four of the ten tools can invoke an AI model seat: `codeforge_plan_consensus`, `codeforge_adjudicate`, `codeforge_generate_visual_asset`, and `codeforge_chop_step` when its `action` is `decompose`, `write`, or `review`. Those calls use your CodeForge credits or the AI provider accounts you connected inside the local CodeForge 10 application. The skill instructs Claude to name the exact tool and action first and wait for your confirmation before the first paid step in a session. All other tools and `codeforge_chop_step` actions (`resume`, `approve`, `stage`, `test`, `start_block`, `memory_note`) run locally at zero model cost.
+Four of the ten tools can reach an AI model: `codeforge_plan_consensus`, `codeforge_adjudicate`, `codeforge_generate_visual_asset`, and `codeforge_chop_step` when its `action` is `decompose`, `write` or `review`. Those calls draw on your CodeForge credits or on the AI provider accounts you connected inside the studio. The skill tells Claude to name the tool and action it is about to call and to wait for your yes before the first paid call in a session. The other tools, and the other `codeforge_chop_step` actions, reach no AI model.
 
 ## What leaves your computer
 
-- **This Markdown bundle:** nothing. It opens zero network connections.
-- **The CodeForge 10 studio:** project files, diffs, and test runs are stored in your local project folder. Steps that invoke an AI model send only the prompt and project diff/file context required for that specific step to the AI providers you chose, directly when you use your own provider accounts or transiently through the zero-code-retention CodeForge credit service when you use credits, plus minimal license and credit-balance checks, as detailed in the privacy notice linked on this listing.
+- **This Markdown bundle:** nothing. It opens no network connections.
+- **The CodeForge 10 studio:** steps that use an AI model send the text and project material that step needs to the AI providers you chose, directly when you use your own provider accounts or through the CodeForge credit service when you use credits. The credit service does not use that material to train AI models. It keeps a copy of a completed response of up to 256 KiB so that a retried request is not charged twice; it does not store the request. The studio also contacts its license and credit services. What the studio itself sends is described in the privacy notice linked on this listing.
 
 ## Limits
 
-- Works only with a user-connected local CodeForge 10 studio `1.1.0` or later.
-- Claude reports a step as complete only when the tool's structured reply confirms test and step completion.
+- Works only with a user-connected CodeForge 10 studio `1.1.0` or later.
+- Claude reports a step as done only when the studio's reply says so.
 
 ## License and legal
 
