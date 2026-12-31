@@ -1,10 +1,10 @@
-# CodeForge 10 for Claude (`v0.1.3`)
+# CodeForge 10 for Claude (`v0.1.4`)
 
-CodeForge 10 is a desktop studio application on your computer that plans and builds software projects step by step, with one to four AI model families checking each other's work. This bundle is plain Markdown skills only: it contains no executable code, no server configuration, and no host address. It teaches Claude how to call the fixed set of ten tools that your own CodeForge 10 studio provides once you connect it to Claude, which of those tools send text to AI models or cost money, and when to ask you first.
+CodeForge 10 is a desktop studio application on your computer that plans and builds software projects step by step, with one to four AI model families checking each other's work. This bundle is plain Markdown skills only: it contains no executable code, no server configuration, and no host address. It teaches Claude how to call a fixed set of nine tools of your own CodeForge 10 studio once you connect it to Claude, which of those tools send text to AI models or cost money, and when to ask you first.
 
-## Fixed tool list (ten tools and no others)
+## Fixed tool list (nine tools and no others)
 
-The skill uses only the ten tools below. The studio rejects any other tool name. The inputs are the studio's own, as shipped in version `1.1.0`.
+The skill uses only the nine tools below. The inputs are the studio's own, as shipped in version `1.1.0`.
 
 | Tool | Inputs | What it does |
 | --- | --- | --- |
@@ -16,14 +16,15 @@ The skill uses only the ten tools below. The studio rejects any other tool name.
 | `codeforge_plan_consensus` | `prompt` (required); optional `planning_mode`: `brainstorm` or `blueprint`; optional `use_web_search` | Sends the prompt to the AI providers connected in your studio (up to four) and returns each one's plan as text. Changes no project files. |
 | `codeforge_chop_step` | `id`, `action` (both required); optional `block_id`, `title`, `body`, `override`. `action` is one of `resume`, `decompose`, `write`, `review`, `approve`, `stage`, `test`, `start_block`, `memory_note` | Moves one project forward by one step: split the plan into blocks, have the writer model write code for a block, have the reviewer model review it, approve it, stage it, run the project's tests, or save a note. |
 | `codeforge_adjudicate` | `id` (required); optional `model` | Asks one AI model to rule on a review that will not settle or a test that keeps failing in that project. |
-| `codeforge_generate_visual_asset` | `prompt` (required); optional `asset_name`, `asset_format`: `layered_svg` or `transparent_png`, `project_id` | Has an AI image model make an icon or image from the prompt and, if a project is named, adds it to that project. |
 | `codeforge_cut_release` | `id` (required); optional `release_version`, `release_notes` | Stamps a versioned release of that project with a change log. |
 
 ## What it can and cannot do
 
+**No generated images.** The CodeForge 10 studio also has a tool that makes an icon or image with an AI image model (`codeforge_generate_visual_asset`). This skill does not use it and tells Claude not to call it, even when a connection offers it. The CodeForge 10 plugin for Claude Code, version 0.1.2 or later, does not pass that tool to Claude at all. Image generation stays inside the CodeForge 10 app, where you run it yourself.
+
 **Inputs.** No tool takes a shell command, a file path, or code to run as an input. Inputs are project ids, fixed choices, names, a dollar limit, and written text.
 
-**Written text goes to AI models.** Four kinds of input are free text that you or Claude write: the project `brief` and `blueprint`, the planning `prompt`, the image `prompt`, and notes (`title`, `body`, `override`, `release_notes`). The planning and image prompts are sent to the AI providers connected in your studio. The brief and blueprint become the project's instructions, which the write and review steps send to those providers together with the project material each step needs. These are requests to AI models to plan or write software for your project. The studio cuts the brief at 4,000 characters, the blueprint at 15,000, the planning prompt at 4,000 and a note body at 3,000.
+**Written text goes to AI models.** Three kinds of input are free text that you or Claude write: the project `brief` and `blueprint`, the planning `prompt`, and notes (`title`, `body`, `override`, `release_notes`). The planning prompt is sent to the AI providers connected in your studio. The brief and blueprint become the project's instructions, which the write and review steps send to those providers together with the project material each step needs. These are requests to AI models to plan or write software for your project. The studio cuts the brief at 4,000 characters, the blueprint at 15,000, the planning prompt at 4,000 and a note body at 3,000.
 
 **Code is written and tested on your computer.** The `write` step has an AI model write code into the project, and the `test` step runs that project's tests on your computer. That is the purpose of the product. The skill tells Claude to take one step per call and to show you the result before the next.
 
@@ -37,11 +38,11 @@ The skill uses only the ten tools below. The studio rejects any other tool name.
 
 ## What this bundle runs
 
-Nothing. Every file in this edition is static Markdown metadata plus one PNG icon. Skills only; requires the separately installed CodeForge 10 desktop studio `1.1.0` or later, available at <https://codeforge10.com>. Claude calls the ten tools above with the standard Claude tool approval.
+Nothing. Every file in this edition is static Markdown metadata plus one PNG icon. Skills only; requires the separately installed CodeForge 10 desktop studio `1.1.0` or later, available at <https://codeforge10.com>. Claude calls the nine tools above with the standard Claude tool approval.
 
 ## What costs money
 
-Four of the ten tools can reach an AI model: `codeforge_plan_consensus`, `codeforge_adjudicate`, `codeforge_generate_visual_asset`, and `codeforge_chop_step` when its `action` is `decompose`, `write` or `review`. Those calls draw on your CodeForge credits or on the AI provider accounts you connected inside the studio. The skill tells Claude to name the tool and action it is about to call and to wait for your yes before the first paid call in a session. The other tools, and the other `codeforge_chop_step` actions, reach no AI model.
+Three of the nine tools can reach an AI model: `codeforge_plan_consensus`, `codeforge_adjudicate`, and `codeforge_chop_step` when its `action` is `decompose`, `write` or `review`. Those calls draw on your CodeForge credits or on the AI provider accounts you connected inside the studio. The skill tells Claude to name the tool and action it is about to call and to wait for your yes before the first paid call in a session. The other tools, and the other `codeforge_chop_step` actions, reach no AI model.
 
 ## What leaves your computer
 

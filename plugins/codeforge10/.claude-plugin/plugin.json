@@ -1,8 +1,8 @@
 {
   "name": "codeforge10",
   "displayName": "CodeForge 10",
-  "version": "0.1.3",
-  "description": "Markdown skill for a user-connected local CodeForge 10 desktop studio (1.1.0 or later). Lists the studio's fixed set of ten tools with their real inputs, says which ones send text to AI models or spend credits, and tells Claude when to ask first.",
+  "version": "0.1.4",
+  "description": "Markdown skill for a user-connected local CodeForge 10 desktop studio (1.1.0 or later). Lists a fixed set of nine studio tools with their real inputs, says which ones send text to AI models or spend credits, and tells Claude when to ask first.",
   "author": {
     "name": "CoreForge 10 LLC",
     "email": "admin@coreforge10.com",
