@@ -1,8 +1,8 @@
 {
   "name": "codeforge10",
   "displayName": "CodeForge 10",
-  "version": "0.1.1",
-  "description": "Connects Claude to the CodeForge 10 studio installed on this computer: create projects, plan with one to four AI model families, advance a build one checked step at a time, and cut a release. Requires the separately installed CodeForge 10 app. Model runs use your CodeForge credits or your own provider keys.",
+  "version": "0.1.2",
+  "description": "Connects Claude to the CodeForge 10 studio installed on this computer through a fixed list of nine tools: create projects, plan with one to four AI model families, advance a build one checked step at a time, and cut a release. Requires the separately installed CodeForge 10 app. Model runs use your CodeForge credits or your own provider accounts.",
   "author": {
     "name": "CoreForge 10 LLC",
     "email": "admin@coreforge10.com",
