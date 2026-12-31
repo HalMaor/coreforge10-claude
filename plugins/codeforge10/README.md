@@ -1,4 +1,4 @@
-# CodeForge 10 for Claude (`v0.1.2`)
+# CodeForge 10 for Claude (`v0.1.3`)
 
 This plugin connects Claude Code to the CodeForge 10 studio installed on your computer. CodeForge 10 is a
 separate app that plans and builds software projects step by step, with one to four AI model families
@@ -23,7 +23,8 @@ restart Claude Code or run `/reload-plugins`. Node.js 18 or later is required.
 
 Claude reaches a fixed list of nine tools through this plugin, and no others. The list is set in
 [`server/filter.mjs`](server/filter.mjs): a tool list coming back from the app is cut down to these nine, and a
-call to any other tool name is refused by the plugin and never reaches the app. The inputs are the app's own, as
+call to any other tool name is refused by the plugin and never reaches the app. The connector also refuses any
+`codeforge_chop_step` action other than the nine listed below. The inputs are the app's own, as
 shipped in version `1.1.0`.
 
 | Tool | Inputs | What it does |

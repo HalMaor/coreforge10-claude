@@ -79,7 +79,8 @@ export function filterRequestLine(line, reply) {
             return null;
         }
     }
-    return line;
+    // Send on exactly what was checked, not the original text.
+    return JSON.stringify(msg);
 }
 
 // Returns the line to send on to Claude, with any tool list cut to the fixed list.
